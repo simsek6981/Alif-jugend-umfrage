@@ -11,8 +11,8 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    if (sheet.getLastRow() === 0) sheet.appendRow(["Zeitpunkt", "Wunschthema", "Notiz"]);
-    sheet.appendRow([new Date(), thema, clean(p.notiz, 1000)]);
+    if (sheet.getLastRow() === 0) sheet.appendRow(["Zeitpunkt", "Konu", "Hatip", "Not"]);
+    sheet.appendRow([new Date(), thema, clean(p.hatip, 200), clean(p.notiz, 1000)]);
   } finally {
     lock.releaseLock();
   }
