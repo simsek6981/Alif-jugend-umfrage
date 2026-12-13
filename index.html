@@ -10,8 +10,6 @@
     body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
     /* Ganze Seite auf einen Bildschirm: Logo rutscht nach unten, nichts muss gescrollt werden */
     main { max-width:560px; margin:0 auto; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom)); }
-    @media (max-width:480px) { form { padding:1rem; } h1 { font-size:1.5rem; } }
-    @media (max-height:600px) { h1 { margin-bottom:.5rem; } .field { margin-bottom:.6rem; } textarea { min-height:72px; } footer img { max-width:220px; } }
     h1 { font-size:1.75rem; margin:0 0 1rem; text-align:center; }
     .fehler { color:var(--error); font-weight:600; margin:.35rem 0 0; }
     .fehler:empty { display:none; }
@@ -32,6 +30,8 @@
     #status.err { color:var(--error); font-weight:600; }
     footer { margin-top:auto; padding-top:1rem; text-align:center; }
     footer img { width:100%; max-width:320px; height:auto; }
+    @media (max-width:480px) { form { padding:1rem; } h1 { font-size:1.5rem; } }
+    @media (max-height:600px) { h1 { margin-bottom:.5rem; } .field { margin-bottom:.6rem; } textarea { min-height:72px; } footer img { max-width:220px; } }
   </style>
 </head>
 <body>
