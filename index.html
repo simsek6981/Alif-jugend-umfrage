@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alif Jugend – Wunschthemen</title>
+  <title>Alif Jugend Traun – Konu önerisi</title>
   <style>
     :root { --bg:#f6f4ef; --card:#fff; --text:#1f2933; --muted:#52606d; --accent:#1d6b57; --accent-dark:#14513f; --border:#c9ced4; --error:#b42318; }
     * { box-sizing: border-box; }
@@ -57,7 +57,7 @@
         <label for="website">Website</label>
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
-      <button type="submit">Absenden</button>
+      <button type="submit">Gönder</button>
       <p id="status" role="status" aria-live="polite"></p>
     </form>
 
@@ -77,9 +77,9 @@
       const fehler = document.getElementById("thema-fehler");
       const leer = !form.thema.value.trim();
       form.thema.setAttribute("aria-invalid", leer);
-      fehler.textContent = leer ? "Bitte gib ein Konu ein." : "";
+      fehler.textContent = leer ? "Lütfen bir konu yaz." : "";
       if (leer) { show("", ""); form.thema.focus(); return; }
-      if (!SCRIPT_URL) { show("Die Umfrage ist noch nicht eingerichtet.", "err"); return; }
+      if (!SCRIPT_URL) { show("Anket henüz hazır değil.", "err"); return; }
 
       const button = form.querySelector("button");
       button.disabled = true;
@@ -87,9 +87,9 @@
         // no-cors: Google Apps Script sendet keine CORS-Header, die Antwort ist daher nicht lesbar
         await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
         form.reset();
-        show("Danke! Dein Thema wurde gespeichert.", "ok");
+        show("Teşekkürler! Konun kaydedildi.", "ok");
       } catch {
-        show("Senden hat nicht geklappt. Bitte versuch es nochmal.", "err");
+        show("Gönderilemedi. Lütfen tekrar dene.", "err");
       } finally {
         button.disabled = false;
       }
